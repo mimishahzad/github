@@ -1,0 +1,104 @@
+{
+  "name": "helmlet",
+  "displayName": "Helmlet - Helm Template Linter & Formatter",
+  "description": "Automatically lint and format Helm templates in YAML, TPL, GOTPL, and other formats",
+  "version": "0.1.0",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Linters",
+    "Formatters",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "helm",
+    "kubernetes",
+    "yaml",
+    "go-templates",
+    "linter"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml",
+    "onLanguage:helm"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "helm",
+        "aliases": ["Helm", "helm"],
+        "extensions": [".tpl", ".gotpl", ".helmtpl"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Helmlet",
+      "properties": {
+        "helmlet.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable Helm template linting"
+        },
+        "helmlet.helmPath": {
+          "type": "string",
+          "default": "helm",
+          "description": "Path to helm binary"
+        },
+        "helmlet.lintOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Lint Helm templates on save"
+        },
+        "helmlet.formatOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Format Helm templates on save"
+        },
+        "helmlet.detectNestedTemplates": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect and lint Helm templates nested in other file types"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "helmlet.lintCurrentFile",
+        "title": "Helmlet: Lint Current File"
+      },
+      {
+        "command": "helmlet.formatCurrentFile",
+        "title": "Helmlet: Format Current File"
+      },
+      {
+        "command": "helmlet.validateChart",
+        "title": "Helmlet: Validate Chart"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "ts-loader": "^9.4.0",
+    "typescript": "^5.1.0",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "dependencies": {
+    "yaml": "^2.3.0"
+  }
+}
